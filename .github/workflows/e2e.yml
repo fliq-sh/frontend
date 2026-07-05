@@ -1,0 +1,76 @@
+name: E2E
+
+# End-to-end tests: the dashboard driven by Playwright against a locally-composed
+# full stack (postgres + core-api server/scheduler). Kept as its own workflow so a
+# backend/infra hiccup here never blocks the lint+build checks in ci.yml.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    name: Playwright E2E
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout frontend
+        uses: actions/checkout@v5
+
+      # The compose stack builds the core-api images from source; check the public
+      # repo out beside the frontend and point the build context at it.
+      - name: Checkout core-api (for the API images)
+        uses: actions/checkout@v5
+        with:
+          repository: fliq-sh/core-api
+          ref: main
+          path: core-api
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # `next build` in ci.yml doesn't type-check standalone spec files, so guard
+      # the E2E suite's types here (fast fail before we build any images).
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build & start the stack
+        run: CORE_API_CONTEXT=./core-api docker compose -f docker-compose.e2e.yml up -d --build --wait
+
+      - name: Wait for the API to be ready
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8080/health >/dev/null 2>&1; then
+              echo "core-api healthy after ${i}s"; exit 0
+            fi
+            sleep 2
+          done
+          echo "core-api did not become healthy in time"; docker compose -f docker-compose.e2e.yml logs server; exit 1
+
+      - name: Run E2E suite
+        run: npm run test:e2e
+
+      - name: Collect API logs on failure
+        if: failure()
+        run: docker compose -f docker-compose.e2e.yml logs --no-color server scheduler || true
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Tear down
+        if: always()
+        run: docker compose -f docker-compose.e2e.yml down -v || true

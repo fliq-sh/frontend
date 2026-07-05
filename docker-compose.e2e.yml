@@ -1,0 +1,76 @@
+# Local full-stack for the Playwright E2E suite (see e2e/README.md).
+#
+#   postgres  -> the database
+#   migrate   -> applies goose migrations once, then exits
+#   server    -> core-api HTTP API  (published on the host at :8080)
+#   scheduler -> core-api worker/reaper (claims + executes jobs)
+#
+# The core-api images build from the sibling checkout by default
+# (CORE_API_CONTEXT=../core-api). In CI, clone fliq-sh/core-api and point
+# CORE_API_CONTEXT at it. The API runs in ENV=local with a fixed JWT_SECRET and
+# NO CLERK_JWKS_URL, so it validates HS256 bearer tokens (the local-dev auth
+# fallback) — the same secret the E2E token minter uses (see e2e/config.ts).
+#
+# Postgres is deliberately NOT published to the host (the host's :5432 may be in
+# use, and only `server`/`scheduler` need it — over the compose network).
+
+name: fliq-frontend-e2e
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: scheduler
+      POSTGRES_PASSWORD: scheduler
+      POSTGRES_DB: scheduler
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scheduler"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    build:
+      context: ${CORE_API_CONTEXT:-../core-api}
+      dockerfile: Dockerfile.migrate
+    environment:
+      GOOSE_DBSTRING: postgres://scheduler:scheduler@postgres:5432/scheduler?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  server:
+    build:
+      context: ${CORE_API_CONTEXT:-../core-api}
+      dockerfile: Dockerfile.server
+    environment:
+      ENV: local
+      PORT: "8080"
+      DATABASE_URL: postgres://scheduler:scheduler@postgres:5432/scheduler?sslmode=disable
+      # HS256 local-dev auth. Keep CLERK_JWKS_URL unset so the server takes the
+      # HS256 path. This value MUST match E2E_JWT_SECRET in e2e/config.ts.
+      JWT_SECRET: "${E2E_JWT_SECRET:-fliq-e2e-hs256-local-secret-0123456789abcdef}"
+      LOG_LEVEL: info
+    ports:
+      - "${E2E_API_HOST_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  scheduler:
+    build:
+      context: ${CORE_API_CONTEXT:-../core-api}
+      dockerfile: Dockerfile.scheduler
+    environment:
+      ENV: local
+      DATABASE_URL: postgres://scheduler:scheduler@postgres:5432/scheduler?sslmode=disable
+      LOG_LEVEL: info
+      WORKER_COUNT: "5"
+      POLL_INTERVAL_SEC: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
