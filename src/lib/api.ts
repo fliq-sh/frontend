@@ -5,6 +5,20 @@ import { useAuth } from "@clerk/nextjs";
 // backend via the rewrite in next.config.ts (no CORS issue).
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
 
+// ─── E2E test hook ─────────────────────────────────────────────────────────────
+// When NEXT_PUBLIC_E2E === "1" the bearer token is read from the `e2e_token`
+// cookie (a locally-minted HS256 JWT the Playwright suite sets) instead of Clerk,
+// so the dashboard can run against a locally-composed core-api without a real
+// Clerk instance. The flag is never set in any real deploy, so this branch is
+// inert in production. See e2e/README.md.
+const E2E = process.env.NEXT_PUBLIC_E2E === "1";
+
+function e2eToken(): string | null {
+  if (typeof document === "undefined") return null;
+  const m = document.cookie.match(/(?:^|;\s*)e2e_token=([^;]+)/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
 // ─── Core fetch ───────────────────────────────────────────────────────────────
 
 // useApi returns an apiFetch function that automatically attaches
@@ -13,7 +27,7 @@ export function useApi() {
   const { getToken } = useAuth();
 
   async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-    const token = await getToken();
+    const token = E2E ? e2eToken() : await getToken();
     const res = await fetch(`${API_URL}${path}`, {
       ...init,
       headers: {
