@@ -416,6 +416,44 @@ export function createSigningApi(apiFetch: <T>(path: string, init?: RequestInit)
   };
 }
 
+// ─── Webhook deliveries ───────────────────────────────────────────────────────
+// The durable, at-least-once log of every webhook Fliq POSTs when one of your
+// jobs finishes. Retried with backoff until a 2xx or the attempt budget runs out.
+// Read-only here — the delivery rows are produced by the scheduler. Verify each
+// POST with the signing secret from Settings (X-Fliq-Signature / X-Fliq-Timestamp).
+
+export type WebhookDeliveryStatus = "pending" | "delivering" | "delivered" | "failed";
+
+export interface WebhookDelivery {
+  id: string;
+  job_id?: string | null;
+  event: string;
+  url: string;
+  status: WebhookDeliveryStatus;
+  status_code?: number | null;
+  attempts: number;
+  max_attempts: number;
+  last_error?: string | null;
+  next_retry_at?: string | null;
+  delivered_at?: string | null;
+  created_at: string;
+}
+
+export interface ListDeliveriesParams {
+  limit?: number;
+  cursor?: string;
+}
+
+export function createWebhookDeliveriesApi(apiFetch: <T>(path: string, init?: RequestInit) => Promise<T>) {
+  return {
+    list(params: ListDeliveriesParams = {}) {
+      return apiFetch<{ deliveries: WebhookDelivery[]; next_cursor: string | null }>(
+        `/webhooks/deliveries${buildQuery(params as Record<string, string | number | undefined>)}`,
+      );
+    },
+  };
+}
+
 // ─── Billing API ──────────────────────────────────────────────────────────────
 
 export function createBillingApi(apiFetch: <T>(path: string, init?: RequestInit) => Promise<T>) {
