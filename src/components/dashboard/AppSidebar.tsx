@@ -11,6 +11,7 @@ import {
   Layers,
   AlertTriangle,
   CreditCard,
+  Webhook,
   Settings,
   ChevronsUpDown,
   LogOut,
@@ -49,6 +50,7 @@ const PRIMARY_NAV: NavItem[] = [
   { label: "Schedules", href: "/app/schedules", icon: CalendarClock },
   { label: "Buffers", href: "/app/buffers", icon: Layers },
   { label: "Failures", href: "/app/failures", icon: AlertTriangle },
+  { label: "Webhooks", href: "/app/webhooks", icon: Webhook },
   { label: "Billing", href: "/app/billing", icon: CreditCard },
 ];
 
