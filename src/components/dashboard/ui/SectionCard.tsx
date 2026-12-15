@@ -27,7 +27,7 @@ export function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className={cn("flex flex-col overflow-hidden rounded-2xl border border-border bg-card", className)}>
+    <section className={cn("flex flex-col overflow-hidden rounded-md border border-border bg-card", className)}>
       {(title || action) && (
         <header className="flex items-start justify-between gap-3 border-b border-foreground/10 px-5 py-4 sm:px-6 sm:py-5">
           <div className="min-w-0">

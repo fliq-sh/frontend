@@ -65,7 +65,7 @@ export function parseJsonObject(input: string, fieldLabel = "JSON"): Record<stri
 export function FormError({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <div className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-sm text-red-400">
+    <div className="rounded-md border border-[var(--tone-err-dot)] bg-card px-3 py-2.5 text-sm text-[var(--tone-err-text)]">
       {message}
     </div>
   );

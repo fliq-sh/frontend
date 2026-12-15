@@ -64,7 +64,7 @@ export function ConfirmButton({
           {description && <DialogDescription className="text-foreground/68">{description}</DialogDescription>}
         </DialogHeader>
         {error && (
-          <div className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</div>
+          <div className="rounded-md border border-[var(--tone-err-dot)] bg-card px-3 py-2 text-sm text-[var(--tone-err-text)]">{error}</div>
         )}
         <DialogFooter className="gap-2 sm:gap-2">
           <Button variant="outline" className="border-foreground/10" onClick={() => setOpen(false)} disabled={loading}>

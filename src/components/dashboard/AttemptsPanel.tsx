@@ -40,7 +40,7 @@ export function AttemptsPanel({ job }: { job: Job }) {
     <div className="flex flex-col gap-2 bg-foreground/[0.015] px-4 py-3 sm:px-5">
       {job.webhook_url && (
         <p className="text-xs text-foreground/60">
-          <span className="font-medium uppercase tracking-wider text-foreground/50">Webhook</span>{" "}
+          <span className="font-medium text-foreground/50">Webhook</span>{" "}
           <span className="font-mono text-foreground/70">{job.webhook_url}</span>
         </p>
       )}
@@ -67,7 +67,7 @@ export function AttemptsPanel({ job }: { job: Job }) {
                 <span className="text-foreground/62">{formatDuration(a)}</span>
                 <RelativeTime date={a.started_at} className="text-foreground/58" />
                 {a.error && (
-                  <span className="min-w-0 flex-1 truncate text-red-400/80" title={a.error}>
+                  <span className="min-w-0 flex-1 truncate text-[var(--tone-err-text)]" title={a.error}>
                     {a.error}
                   </span>
                 )}

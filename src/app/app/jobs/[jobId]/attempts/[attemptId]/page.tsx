@@ -120,7 +120,7 @@ export default function AttemptDetailPage() {
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Jobs
         </Link>
-        <div className="rounded-md border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+        <div className="rounded-md border border-[var(--tone-err-dot)] bg-card px-4 py-3 text-sm text-[var(--tone-err-text)]">
           {error ?? "Not found"}
         </div>
       </div>
@@ -133,8 +133,8 @@ export default function AttemptDetailPage() {
 
   const isSuccess = !!attempt.status_code && attempt.status_code >= 200 && attempt.status_code < 300;
   const statusColorClass = isSuccess
-    ? "border-green-500/40 bg-green-500/10 text-green-400"
-    : "border-red-500/40 bg-red-500/10 text-red-400";
+    ? "border-border bg-card text-[var(--tone-ok-text)]"
+    : "border-[var(--tone-err-dot)] bg-card text-[var(--tone-err-text)]";
 
   const prettyBody = job.body ? tryPrettyJson(job.body) : null;
   const prettyHeaders = job.headers ? JSON.stringify(job.headers, null, 2) : null;
@@ -156,7 +156,7 @@ export default function AttemptDetailPage() {
 
       {/* Request */}
       <section className="rounded-lg border border-foreground/10 bg-foreground/[0.02] p-5 flex flex-col gap-3">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-foreground/50">Request</p>
+        <p className="text-[11px] font-medium text-foreground/50">Request</p>
         <div className="flex items-center gap-2">
           <span className="text-[10px] font-mono font-bold text-foreground/85 bg-foreground/10 border border-foreground/20 rounded px-1.5 py-0.5">
             {job.method}
@@ -183,7 +183,7 @@ export default function AttemptDetailPage() {
 
       {/* Response */}
       <section className="rounded-lg border border-foreground/10 bg-foreground/[0.02] p-5 flex flex-col gap-3">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-foreground/50">Response</p>
+        <p className="text-[11px] font-medium text-foreground/50">Response</p>
         <div className="flex items-center gap-3">
           {attempt.status_code ? (
             <span className={`inline-flex items-center rounded border px-2 py-0.5 text-sm font-medium font-mono ${statusColorClass}`}>
@@ -195,24 +195,24 @@ export default function AttemptDetailPage() {
           <span className="text-sm text-foreground/68">{duration}</span>
         </div>
         {attempt.error && (
-          <div className="rounded-md border border-red-500/20 bg-red-500/[0.07] px-3 py-2.5">
-            <p className="text-sm font-mono text-red-400 break-all">{attempt.error}</p>
+          <div className="rounded-md border border-[var(--tone-err-dot)] bg-card px-3 py-2.5">
+            <p className="text-sm font-mono text-[var(--tone-err-text)] break-all">{attempt.error}</p>
           </div>
         )}
       </section>
 
       {/* Timing */}
       <section className="rounded-lg border border-foreground/10 bg-foreground/[0.02] p-5 flex flex-col gap-3">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-foreground/50">Timing</p>
+        <p className="text-[11px] font-medium text-foreground/50">Timing</p>
         <div className="grid grid-cols-2 gap-x-6 gap-y-3">
           <div>
-            <p className="text-[10px] text-foreground/50 uppercase tracking-wider mb-1">Started</p>
+            <p className="text-[10px] text-foreground/50 mb-1">Started</p>
             <p className="text-sm font-mono text-foreground/75">
               {format(new Date(attempt.started_at), "MMM d, yyyy HH:mm:ss")}
             </p>
           </div>
           <div>
-            <p className="text-[10px] text-foreground/50 uppercase tracking-wider mb-1">Completed</p>
+            <p className="text-[10px] text-foreground/50 mb-1">Completed</p>
             <p className="text-sm font-mono text-foreground/75">
               {attempt.completed_at
                 ? format(new Date(attempt.completed_at), "MMM d, yyyy HH:mm:ss")
@@ -224,24 +224,24 @@ export default function AttemptDetailPage() {
 
       {/* Metadata */}
       <section className="rounded-lg border border-foreground/10 bg-foreground/[0.02] p-5 flex flex-col gap-3">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-foreground/50">Metadata</p>
+        <p className="text-[11px] font-medium text-foreground/50">Metadata</p>
         <div className="grid grid-cols-2 gap-x-6 gap-y-3">
           <div>
-            <p className="text-[10px] text-foreground/50 uppercase tracking-wider mb-1">Attempt #</p>
+            <p className="text-[10px] text-foreground/50 mb-1">Attempt #</p>
             <p className="text-sm font-mono text-foreground/75">{attempt.attempt_num}</p>
           </div>
           <div>
-            <p className="text-[10px] text-foreground/50 uppercase tracking-wider mb-1">Worker ID</p>
+            <p className="text-[10px] text-foreground/50 mb-1">Worker ID</p>
             <p className="text-sm font-mono text-foreground/75 truncate" title={attempt.worker_id}>
               {attempt.worker_id}
             </p>
           </div>
           <div>
-            <p className="text-[10px] text-foreground/50 uppercase tracking-wider mb-1">Attempt ID</p>
+            <p className="text-[10px] text-foreground/50 mb-1">Attempt ID</p>
             <p className="text-sm font-mono text-foreground/60 break-all">{attempt.id}</p>
           </div>
           <div>
-            <p className="text-[10px] text-foreground/50 uppercase tracking-wider mb-1">Job ID</p>
+            <p className="text-[10px] text-foreground/50 mb-1">Job ID</p>
             <p className="text-sm font-mono text-foreground/60 break-all">{job.id}</p>
           </div>
         </div>

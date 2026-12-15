@@ -61,7 +61,7 @@ export function TestJobButton({
         <Sparkles className="h-3.5 w-3.5" />
         {loading ? "Scheduling…" : "Fire a test job"}
       </Button>
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-[var(--tone-err-text)]">{error}</p>}
     </div>
   );
 }

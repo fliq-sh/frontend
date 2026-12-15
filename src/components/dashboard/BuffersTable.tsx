@@ -317,7 +317,7 @@ function BufferItems({ bufferId, reloadKey }: { bufferId: string; reloadKey: num
               <span className="font-mono text-foreground/60">{it.id.slice(0, 8)}…</span>
               {it.status_code != null && <StatusPill tone={httpStatusTone(it.status_code)} label={`HTTP ${it.status_code}`} />}
               {it.retry_count > 0 && <span className="text-foreground/60">retry {it.retry_count}/{it.max_retries}</span>}
-              {it.last_error && <span className="min-w-0 flex-1 truncate text-red-400/80" title={it.last_error}>{it.last_error}</span>}
+              {it.last_error && <span className="min-w-0 flex-1 truncate text-[var(--tone-err-text)]" title={it.last_error}>{it.last_error}</span>}
               <div className="ml-auto flex items-center gap-3">
                 {it.status === "failed" && (
                   <button
@@ -365,7 +365,7 @@ function BufferActions({ b, onChanged, onPushed }: { b: Buffer; onChanged: () =>
         description="Queued items are dropped and the buffer stops releasing. This can't be undone."
         confirmLabel="Delete buffer"
         onConfirm={async () => { await api.delete(b.id); onChanged(); }}
-        trigger={<Button size="sm" variant="ghost" className="text-red-400 hover:text-red-300">Delete</Button>}
+        trigger={<Button size="sm" variant="ghost" className="text-[var(--tone-err-text)] hover:text-[var(--tone-err-text)]">Delete</Button>}
       />
     </div>
   );
@@ -445,7 +445,7 @@ export default function BuffersTable() {
           </div>
 
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-xl border border-foreground/10 md:block">
+          <div className="hidden overflow-hidden rounded-md border border-foreground/10 md:block">
             <Table>
               <TableHeader>
                 <TableRow className="border-foreground/10 hover:bg-transparent">
@@ -519,14 +519,14 @@ export default function BuffersTable() {
           {/* Mobile cards */}
           <div className="flex flex-col gap-2 md:hidden">
             {list.loading ? (
-              Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-xl" />)
+              Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-md" />)
             ) : filtered.length === 0 ? (
               <SectionCard noPadding><Empty icon={Layers} title="No buffers match" /></SectionCard>
             ) : (
               filtered.map((b) => {
                 const isOpen = expanded.has(b.id);
                 return (
-                  <div key={b.id} className="overflow-hidden rounded-xl border border-foreground/10 bg-foreground/[0.02]">
+                  <div key={b.id} className="overflow-hidden rounded-md border border-foreground/10 bg-foreground/[0.02]">
                     <button className="flex w-full items-start gap-3 p-3 text-left" onClick={() => toggle(b.id)}>
                       <div className="min-w-0 flex-1">
                         <div className="mb-1 flex items-center gap-2">

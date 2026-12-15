@@ -72,7 +72,7 @@ const FILTER_TABS: FilterTab<Filter>[] = [
 function CronPreview({ expr }: { expr: string }) {
   const result = useMemo(() => explainCron(expr, { count: 3 }), [expr]);
   if (!result.valid) {
-    return <p className="text-xs text-red-400">{result.error}</p>;
+    return <p className="text-xs text-[var(--tone-err-text)]">{result.error}</p>;
   }
   return (
     <div className="flex flex-col gap-1.5 rounded-md border border-foreground/10 bg-foreground/[0.03] px-3 py-2">
@@ -274,7 +274,7 @@ function ScheduleRuns({ scheduleId }: { scheduleId: string }) {
 
   return (
     <div className="bg-foreground/[0.015] px-4 py-3 sm:px-5">
-      <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-foreground/50">Recent runs</p>
+      <p className="mb-2 text-[11px] font-medium text-foreground/50">Recent runs</p>
       {jobs === null ? (
         <Skeleton className="h-5 w-40" />
       ) : jobs.length === 0 ? (
@@ -323,7 +323,7 @@ function ScheduleActions({ s, onChanged }: { s: Schedule; onChanged: () => void 
           onChanged();
         }}
         trigger={
-          <Button size="sm" variant="ghost" className="text-red-400 hover:text-red-300">Delete</Button>
+          <Button size="sm" variant="ghost" className="text-[var(--tone-err-text)] hover:text-[var(--tone-err-text)]">Delete</Button>
         }
       />
     </div>
@@ -406,7 +406,7 @@ export default function SchedulesTable() {
           </div>
 
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-xl border border-foreground/10 md:block">
+          <div className="hidden overflow-hidden rounded-md border border-foreground/10 md:block">
             <Table>
               <TableHeader>
                 <TableRow className="border-foreground/10 hover:bg-transparent">
@@ -481,7 +481,7 @@ export default function SchedulesTable() {
           {/* Mobile cards */}
           <div className="flex flex-col gap-2 md:hidden">
             {list.loading ? (
-              Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-xl" />)
+              Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-md" />)
             ) : filtered.length === 0 ? (
               <SectionCard noPadding>
                 <Empty icon={CalendarClock} title="No schedules match" />
@@ -491,7 +491,7 @@ export default function SchedulesTable() {
                 const isOpen = expanded.has(s.id);
                 const human = humanizeCron(s.cron_expr);
                 return (
-                  <div key={s.id} className="overflow-hidden rounded-xl border border-foreground/10 bg-foreground/[0.02]">
+                  <div key={s.id} className="overflow-hidden rounded-md border border-foreground/10 bg-foreground/[0.02]">
                     <button className="flex w-full items-start gap-3 p-3 text-left" onClick={() => toggle(s.id)}>
                       <div className="min-w-0 flex-1">
                         <div className="mb-1 flex items-center gap-2">

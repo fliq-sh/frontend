@@ -24,7 +24,7 @@ export function ApiCodeBlock({ snippets }: { snippets: ApiSnippets }) {
   }
 
   return (
-    <div className="rounded-xl border border-black/10 bg-[#1b120b] overflow-hidden min-w-0">
+    <div className="rounded-md border border-black/10 bg-[#141414] overflow-hidden min-w-0">
       <div className="flex items-center border-b border-white/10 bg-white/[0.03]">
         <div className="flex flex-1">
           {LANGS.map((lang) => (
@@ -33,7 +33,7 @@ export function ApiCodeBlock({ snippets }: { snippets: ApiSnippets }) {
               onClick={() => setActive(lang)}
               className={`px-3 py-2 text-xs font-medium transition-colors ${
                 active === lang
-                  ? "text-white border-b-2 border-[#ff7a1a]"
+                  ? "text-white border-b-2 border-[var(--chart-1)]"
                   : "text-white/40 hover:text-white/60"
               }`}
             >

@@ -168,7 +168,7 @@ export default function AppSidebar() {
             <DropdownMenuSeparator className="bg-foreground/10" />
             <DropdownMenuItem
               onClick={() => signOut({ redirectUrl: "/" })}
-              className="cursor-pointer text-red-400 focus:text-red-400"
+              className="cursor-pointer text-[var(--tone-err-text)] focus:text-[var(--tone-err-text)]"
             >
               <LogOut className="h-4 w-4" />
               Log out
