@@ -4,7 +4,8 @@
 // red = failed" stays consistent across marketing and dashboard.
 //
 // Class strings are written out in full (not interpolated) so Tailwind's
-// compiler can see them.
+// compiler can see them. The colours are CSS variables (globals.css) so the dark
+// marketing pages and the light dashboard each get readable values.
 
 export type Tone = "success" | "warning" | "danger" | "neutral";
 
@@ -18,9 +19,9 @@ export interface ToneTokens {
 }
 
 export const TONE: Record<Tone, ToneTokens> = {
-  success: { text: "text-green-300", dot: "bg-green-400", icon: "text-green-400" },
-  warning: { text: "text-amber-300", dot: "bg-amber-400", icon: "text-amber-400" },
-  danger:  { text: "text-red-300",   dot: "bg-red-400",    icon: "text-red-400"   },
+  success: { text: "text-[var(--tone-ok-text)]",   dot: "bg-[var(--tone-ok-dot)]",   icon: "text-[var(--tone-ok-dot)]"   },
+  warning: { text: "text-[var(--tone-warn-text)]", dot: "bg-[var(--tone-warn-dot)]", icon: "text-[var(--tone-warn-dot)]" },
+  danger:  { text: "text-[var(--tone-err-text)]",  dot: "bg-[var(--tone-err-dot)]",  icon: "text-[var(--tone-err-dot)]"  },
   neutral: { text: "text-foreground/60",  dot: "bg-foreground/40",  icon: "text-foreground/60"  },
 };
 

@@ -31,7 +31,7 @@ export function StatCard({
     >
       <div className="flex items-center gap-2">
         {Icon && <Icon className={cn("h-3.5 w-3.5", t.icon)} />}
-        <p className="text-xs text-foreground/40 uppercase tracking-wider">{label}</p>
+        <p className="text-xs text-muted-foreground uppercase tracking-wider">{label}</p>
       </div>
       <div className="text-2xl font-bold mt-1">{value}</div>
     </div>

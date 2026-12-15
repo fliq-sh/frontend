@@ -80,9 +80,9 @@ function NavLink({ item, onNavigate }: { item: NavItem; onNavigate: () => void }
               : "text-foreground/70 hover:bg-foreground/[0.04] hover:text-foreground",
           )}
         >
-          <Icon className={cn("h-4 w-4", active ? "text-primary" : "text-foreground/55")} />
+          <Icon className={cn("h-4 w-4", active ? "text-primary" : "text-muted-foreground")} />
           <span>{item.label}</span>
-          {item.external && <ExternalLink className="ml-auto h-3 w-3 text-foreground/25" />}
+          {item.external && <ExternalLink className="ml-auto h-3 w-3 text-muted-foreground" />}
         </Link>
       </SidebarMenuButton>
     </SidebarMenuItem>
@@ -135,9 +135,9 @@ export default function AppSidebar() {
               <Avatar url={avatarUrl} name={displayName} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{displayName}</p>
-                <p className="truncate text-xs text-foreground/40">{email}</p>
+                <p className="truncate text-xs text-muted-foreground">{email}</p>
               </div>
-              <ChevronsUpDown className="h-4 w-4 shrink-0 text-foreground/30" />
+              <ChevronsUpDown className="h-4 w-4 shrink-0 text-muted-foreground" />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -149,7 +149,7 @@ export default function AppSidebar() {
               <Avatar url={avatarUrl} name={displayName} />
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{displayName}</p>
-                <p className="truncate text-xs text-foreground/40">{email}</p>
+                <p className="truncate text-xs text-muted-foreground">{email}</p>
               </div>
             </div>
             <DropdownMenuSeparator className="bg-foreground/10" />
@@ -168,7 +168,7 @@ export default function AppSidebar() {
             <DropdownMenuSeparator className="bg-foreground/10" />
             <DropdownMenuItem
               onClick={() => signOut({ redirectUrl: "/" })}
-              className="cursor-pointer text-red-400 focus:text-red-400"
+              className="cursor-pointer text-[var(--tone-err-text)] focus:text-[var(--tone-err-text)]"
             >
               <LogOut className="h-4 w-4" />
               Log out

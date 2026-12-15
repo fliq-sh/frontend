@@ -302,13 +302,13 @@ function BufferItems({ bufferId, reloadKey }: { bufferId: string; reloadKey: num
           <StatusPill key={key} tone={jobStatusTone(key)} label={`${counts[key] ?? 0} ${label.toLowerCase()}`} />
         ))}
         {stats && stats.completed + stats.failed > 0 && (
-          <span className="text-xs text-foreground/58">{formatPercent(stats.success_rate)} success</span>
+          <span className="text-xs text-muted-foreground">{formatPercent(stats.success_rate)} success</span>
         )}
       </div>
       {items === null ? (
         <Skeleton className="h-5 w-48" />
       ) : items.length === 0 ? (
-        <p className="text-xs text-foreground/58">No items yet — push one to get started.</p>
+        <p className="text-xs text-muted-foreground">No items yet — push one to get started.</p>
       ) : (
         <ul className="flex flex-col gap-1">
           {items.map((it) => (
@@ -317,7 +317,7 @@ function BufferItems({ bufferId, reloadKey }: { bufferId: string; reloadKey: num
               <span className="font-mono text-foreground/60">{it.id.slice(0, 8)}…</span>
               {it.status_code != null && <StatusPill tone={httpStatusTone(it.status_code)} label={`HTTP ${it.status_code}`} />}
               {it.retry_count > 0 && <span className="text-foreground/60">retry {it.retry_count}/{it.max_retries}</span>}
-              {it.last_error && <span className="min-w-0 flex-1 truncate text-red-400/80" title={it.last_error}>{it.last_error}</span>}
+              {it.last_error && <span className="min-w-0 flex-1 truncate text-[var(--tone-err-text)]" title={it.last_error}>{it.last_error}</span>}
               <div className="ml-auto flex items-center gap-3">
                 {it.status === "failed" && (
                   <button
@@ -329,7 +329,7 @@ function BufferItems({ bufferId, reloadKey }: { bufferId: string; reloadKey: num
                     {replaying === it.id ? "Replaying…" : "Replay"}
                   </button>
                 )}
-                <RelativeTime date={it.created_at} className="text-foreground/58" />
+                <RelativeTime date={it.created_at} className="text-muted-foreground" />
               </div>
             </li>
           ))}
@@ -365,7 +365,7 @@ function BufferActions({ b, onChanged, onPushed }: { b: Buffer; onChanged: () =>
         description="Queued items are dropped and the buffer stops releasing. This can't be undone."
         confirmLabel="Delete buffer"
         onConfirm={async () => { await api.delete(b.id); onChanged(); }}
-        trigger={<Button size="sm" variant="ghost" className="text-red-400 hover:text-red-300">Delete</Button>}
+        trigger={<Button size="sm" variant="ghost" className="text-[var(--tone-err-text)] hover:text-[var(--tone-err-text)]">Delete</Button>}
       />
     </div>
   );
@@ -445,7 +445,7 @@ export default function BuffersTable() {
           </div>
 
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-xl border border-foreground/10 md:block">
+          <div className="hidden overflow-hidden rounded-md border border-foreground/10 md:block">
             <Table>
               <TableHeader>
                 <TableRow className="border-foreground/10 hover:bg-transparent">
@@ -479,7 +479,7 @@ export default function BuffersTable() {
                     return (
                       <>
                         <TableRow key={b.id} className="cursor-pointer border-foreground/10 hover:bg-foreground/[0.03]" onClick={() => toggle(b.id)}>
-                          <TableCell className="pl-3 pr-0 text-foreground/50">
+                          <TableCell className="pl-3 pr-0 text-muted-foreground">
                             {isOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                           </TableCell>
                           <TableCell className="font-medium text-foreground/85">{b.name}</TableCell>
@@ -491,7 +491,7 @@ export default function BuffersTable() {
                           </TableCell>
                           <TableCell className="whitespace-nowrap text-sm text-foreground/80">
                             <span className="inline-flex items-center gap-1">
-                              <Gauge className="h-3.5 w-3.5 text-foreground/50" />
+                              <Gauge className="h-3.5 w-3.5 text-muted-foreground" />
                               {b.rate_limit}/s
                             </span>
                           </TableCell>
@@ -519,14 +519,14 @@ export default function BuffersTable() {
           {/* Mobile cards */}
           <div className="flex flex-col gap-2 md:hidden">
             {list.loading ? (
-              Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-xl" />)
+              Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-md" />)
             ) : filtered.length === 0 ? (
               <SectionCard noPadding><Empty icon={Layers} title="No buffers match" /></SectionCard>
             ) : (
               filtered.map((b) => {
                 const isOpen = expanded.has(b.id);
                 return (
-                  <div key={b.id} className="overflow-hidden rounded-xl border border-foreground/10 bg-foreground/[0.02]">
+                  <div key={b.id} className="overflow-hidden rounded-md border border-foreground/10 bg-foreground/[0.02]">
                     <button className="flex w-full items-start gap-3 p-3 text-left" onClick={() => toggle(b.id)}>
                       <div className="min-w-0 flex-1">
                         <div className="mb-1 flex items-center gap-2">
@@ -536,7 +536,7 @@ export default function BuffersTable() {
                         <p className="truncate font-mono text-xs text-foreground/75">{b.method} {b.url}</p>
                         <p className="mt-1 text-[11px] text-foreground/60">{b.rate_limit} req/s</p>
                       </div>
-                      {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-foreground/50" /> : <ChevronRight className="h-4 w-4 shrink-0 text-foreground/50" />}
+                      {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />}
                     </button>
                     {isOpen && (
                       <div className="border-t border-foreground/10">

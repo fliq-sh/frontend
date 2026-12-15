@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /** Shared input styling so every dashboard form field looks identical. */
 export const fieldClass =
-  "w-full rounded-md border border-foreground/10 bg-foreground/5 px-3 py-2 text-sm text-foreground placeholder:text-foreground/48 focus:outline-none focus:ring-1 focus:ring-foreground/30 focus:border-foreground/20 transition-colors disabled:opacity-50";
+  "w-full rounded-md border border-foreground/10 bg-foreground/5 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-foreground/30 focus:border-foreground/20 transition-colors disabled:opacity-50";
 
 /** Label + optional hint wrapper around a single control. */
 export function Field({
@@ -24,7 +24,7 @@ export function Field({
         {label}
       </label>
       {children}
-      {hint && <p className="text-xs text-foreground/58">{hint}</p>}
+      {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -65,7 +65,7 @@ export function parseJsonObject(input: string, fieldLabel = "JSON"): Record<stri
 export function FormError({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <div className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-sm text-red-400">
+    <div className="rounded-md border border-[var(--tone-err-dot)] bg-card px-3 py-2.5 text-sm text-[var(--tone-err-text)]">
       {message}
     </div>
   );

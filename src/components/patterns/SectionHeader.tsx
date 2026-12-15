@@ -24,7 +24,7 @@ export function SectionHeader({
   return (
     <div className={cn(centered ? "text-center" : "max-w-2xl", className)}>
       {eyebrow && (
-        <p className="text-xs text-foreground/40 uppercase tracking-widest mb-3">
+        <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3">
           {eyebrow}
         </p>
       )}

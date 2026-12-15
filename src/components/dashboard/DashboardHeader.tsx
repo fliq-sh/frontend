@@ -80,7 +80,7 @@ export default function DashboardHeader() {
           const last = i === crumbs.length - 1;
           return (
             <span key={i} className="flex min-w-0 items-center gap-1.5">
-              {i > 0 && <span className="text-foreground/45">/</span>}
+              {i > 0 && <span className="text-muted-foreground">/</span>}
               {c.href && !last ? (
                 <Link href={c.href} className="truncate text-foreground/62 transition-colors hover:text-foreground/85">
                   {c.label}

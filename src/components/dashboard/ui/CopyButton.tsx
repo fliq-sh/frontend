@@ -46,7 +46,7 @@ export function CopyButton({
       title="Copy"
       aria-label="Copy to clipboard"
     >
-      <Icon className={cn(copied && "text-green-400")} />
+      <Icon className={cn(copied && "text-[var(--tone-ok-text)]")} />
       {label ? (copied ? "Copied" : label) : null}
     </Button>
   );

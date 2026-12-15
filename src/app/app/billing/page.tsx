@@ -39,20 +39,20 @@ const TX_LABEL: Record<CreditTxType, string> = {
 function BalanceHero({ balance }: { balance: BillingBalance }) {
   const usd = balance.credits_per_dollar > 0 ? balance.balance / balance.credits_per_dollar : 0;
   return (
-    <div className="rounded-xl border border-foreground/10 bg-foreground/[0.03] p-6">
+    <div className="rounded-md border border-foreground/10 bg-foreground/[0.03] p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wider text-foreground/60">
+          <p className="mb-1 flex items-center gap-1.5 text-xs text-foreground/60">
             <Coins className="h-3.5 w-3.5" /> Current balance
           </p>
           <p className="text-4xl font-bold tracking-tight tabular-nums">{formatNumber(balance.balance)}</p>
           <p className="mt-1 text-sm text-foreground/62">credits · ≈ {formatUsd(usd)}</p>
         </div>
         <div className="flex flex-col items-end gap-2">
-          <span className="inline-flex items-center rounded-full border border-foreground/15 bg-foreground/10 px-2.5 py-1 text-xs font-medium text-foreground/85">
+          <span className="inline-flex items-center rounded-md border border-foreground/15 bg-foreground/5 px-2.5 py-1 text-xs font-medium text-foreground/85">
             {balance.plan === "paid" ? "Paid plan" : "Free plan"}
           </span>
-          <p className="text-xs text-foreground/58">{formatCompact(balance.daily_limit)} credits / day</p>
+          <p className="text-xs text-muted-foreground">{formatCompact(balance.daily_limit)} credits / day</p>
         </div>
       </div>
     </div>
@@ -62,13 +62,13 @@ function BalanceHero({ balance }: { balance: BillingBalance }) {
 // ─── Transaction history (responsive) ──────────────────────────────────────
 
 function txTone(amount: number): string {
-  return amount >= 0 ? "text-green-400" : "text-red-300";
+  return amount >= 0 ? "text-[var(--tone-ok-text)]" : "text-[var(--tone-err-text)]";
 }
 
 function TransactionRow({ tx }: { tx: CreditTransaction }) {
   return (
     <div className="flex items-center gap-3 px-4 py-3 sm:px-5">
-      <span className="inline-flex shrink-0 items-center rounded-full border border-foreground/10 bg-foreground/5 px-2 py-0.5 text-[11px] font-medium text-foreground/70">
+      <span className="inline-flex shrink-0 items-center rounded-md border border-foreground/10 bg-foreground/5 px-2 py-0.5 text-[11px] font-medium text-foreground/70">
         {TX_LABEL[tx.type] ?? "Activity"}
       </span>
       <span className="min-w-0 flex-1 truncate text-sm text-foreground/68">{tx.description ?? "—"}</span>
@@ -76,7 +76,7 @@ function TransactionRow({ tx }: { tx: CreditTransaction }) {
         {tx.amount >= 0 ? "+" : ""}
         {formatNumber(tx.amount)}
       </span>
-      <RelativeTime date={tx.created_at} className="hidden shrink-0 text-xs text-foreground/58 sm:block sm:w-28 sm:text-right" />
+      <RelativeTime date={tx.created_at} className="hidden shrink-0 text-xs text-muted-foreground sm:block sm:w-28 sm:text-right" />
     </div>
   );
 }
@@ -147,7 +147,7 @@ export default function BillingPage() {
       <PageHeader title="Billing" description="Credits, usage, and account activity. One credit = one execution attempt." />
 
       {balanceLoading && !balance ? (
-        <Skeleton className="h-32 w-full rounded-xl" />
+        <Skeleton className="h-32 w-full rounded-md" />
       ) : balance ? (
         <BalanceHero balance={balance} />
       ) : (
@@ -155,7 +155,7 @@ export default function BillingPage() {
       )}
 
       {/* Usage metrics */}
-      <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-3">
         <MetricCard
           icon={Activity}
           label="Executions today"

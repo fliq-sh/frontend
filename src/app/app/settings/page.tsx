@@ -75,10 +75,10 @@ function NewTokenForm({ onCreated }: { onCreated: (res: CreateTokenResponse) => 
 
 function NewTokenBanner({ token, onDismiss }: { token: CreateTokenResponse; onDismiss: () => void }) {
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-amber-500/30 bg-amber-500/[0.07] p-4">
+    <div className="flex flex-col gap-3 rounded-md border border-[var(--tone-warn-dot)] bg-card p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-sm font-medium text-amber-200">Copy your token now — it won&apos;t be shown again</p>
+          <p className="text-sm font-medium text-[var(--tone-warn-text)]">Copy your token now — it won&apos;t be shown again</p>
           <p className="mt-0.5 text-xs text-foreground/68">
             <span className="font-medium text-foreground/80">{token.name}</span> · {token.prefix}…
           </p>
@@ -125,7 +125,7 @@ function TokenRow({ token, onRevoked }: { token: APIToken; onRevoked: () => void
           · created <RelativeTime date={token.created_at} />
         </p>
       </div>
-      <Button size="sm" variant="ghost" className="shrink-0 text-red-400 hover:text-red-300" disabled={revoking} onClick={handleRevoke}>
+      <Button size="sm" variant="ghost" className="shrink-0 text-[var(--tone-err-text)] hover:text-[var(--tone-err-text)]" disabled={revoking} onClick={handleRevoke}>
         {revoking ? "Revoking…" : "Revoke"}
       </Button>
     </div>
@@ -177,14 +177,14 @@ function APITokensCard() {
                 load();
               }}
             />
-            <button className="text-left text-xs text-foreground/50 hover:text-foreground/68" onClick={() => setShowForm(false)}>
+            <button className="text-left text-xs text-muted-foreground hover:text-foreground/68" onClick={() => setShowForm(false)}>
               Cancel
             </button>
           </div>
         )}
 
         {loading ? (
-          <p className="py-2 text-sm text-foreground/50">Loading…</p>
+          <p className="py-2 text-sm text-muted-foreground">Loading…</p>
         ) : tokens.length === 0 ? (
           <Empty icon={KeyRound} title="No tokens yet" description="Create one to call the Fliq API from your code." />
         ) : (
@@ -243,7 +243,7 @@ function SigningSecretCard() {
       description="Verify that requests to your endpoints are genuinely from Fliq."
     >
       {loading ? (
-        <p className="py-2 text-sm text-foreground/50">Loading…</p>
+        <p className="py-2 text-sm text-muted-foreground">Loading…</p>
       ) : secret ? (
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-2">
@@ -256,10 +256,10 @@ function SigningSecretCard() {
             {revealed && <CopyButton value={secret.secret} variant="outline" className="shrink-0 border-foreground/10" />}
           </div>
           <div className="flex items-center justify-between">
-            <p className="text-xs text-foreground/58">
+            <p className="text-xs text-muted-foreground">
               Created <RelativeTime date={secret.created_at} />
             </p>
-            <Button size="sm" variant="ghost" className="text-red-400 hover:text-red-300" disabled={rotating} onClick={handleRotate}>
+            <Button size="sm" variant="ghost" className="text-[var(--tone-err-text)] hover:text-[var(--tone-err-text)]" disabled={rotating} onClick={handleRotate}>
               {rotating ? "Rotating…" : "Rotate secret"}
             </Button>
           </div>
@@ -351,10 +351,10 @@ function AlertRow({ channel, onChanged }: { channel: AlertChannel; onChanged: ()
       <div className="min-w-0">
         <p className="flex items-center gap-2 text-sm font-medium">
           <span className="truncate">{channel.name || (channel.type === "slack" ? "Slack" : "Webhook")}</span>
-          <span className="rounded border border-foreground/15 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-foreground/60">
+          <span className="rounded border border-foreground/15 px-1.5 py-0.5 text-[10px] tracking-wide text-foreground/60">
             {channel.type}
           </span>
-          {!channel.enabled && <span className="text-[11px] text-foreground/50">disabled</span>}
+          {!channel.enabled && <span className="text-[11px] text-muted-foreground">disabled</span>}
         </p>
         <p className="mt-0.5 truncate font-mono text-xs text-foreground/60">{channel.target}</p>
       </div>
@@ -372,7 +372,7 @@ function AlertRow({ channel, onChanged }: { channel: AlertChannel; onChanged: ()
           size="sm"
           variant="ghost"
           disabled={busy}
-          className="text-red-400 hover:text-red-300"
+          className="text-[var(--tone-err-text)] hover:text-[var(--tone-err-text)]"
           onClick={() => run(() => createAlertsApi(apiFetch).delete(channel.id))}
         >
           Remove
@@ -419,14 +419,14 @@ function AlertChannelsCard() {
                 load();
               }}
             />
-            <button className="text-left text-xs text-foreground/50 hover:text-foreground/68" onClick={() => setShowForm(false)}>
+            <button className="text-left text-xs text-muted-foreground hover:text-foreground/68" onClick={() => setShowForm(false)}>
               Cancel
             </button>
           </div>
         )}
 
         {loading ? (
-          <p className="py-2 text-sm text-foreground/50">Loading…</p>
+          <p className="py-2 text-sm text-muted-foreground">Loading…</p>
         ) : channels.length === 0 ? (
           <Empty icon={Bell} title="No alert channels yet" description="Add a Slack or webhook channel to hear about permanent failures." />
         ) : (

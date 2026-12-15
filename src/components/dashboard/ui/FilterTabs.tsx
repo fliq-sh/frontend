@@ -51,7 +51,7 @@ export function FilterTabs<T extends string>({
             )}
             {tab.label}
             {typeof tab.count === "number" && (
-              <span className={cn("tabular-nums", active ? "text-foreground/75" : "text-foreground/50")}>{tab.count}</span>
+              <span className={cn("tabular-nums", active ? "text-foreground/75" : "text-muted-foreground")}>{tab.count}</span>
             )}
           </button>
         );

@@ -37,13 +37,11 @@ export function RefreshControls({
         onClick={() => onToggleAuto(!auto)}
         title={auto ? "Auto-refresh on" : "Auto-refresh off"}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-md border px-2 py-1.5 text-xs font-medium transition-colors",
-          auto
-            ? "border-green-500/30 bg-green-500/10 text-green-300"
-            : "border-foreground/10 text-foreground/60 hover:text-foreground/80",
+          "inline-flex items-center gap-1.5 rounded-md border border-border px-2 py-1.5 text-xs font-medium transition-colors",
+          auto ? "text-foreground" : "text-foreground/60 hover:text-foreground/80",
         )}
       >
-        <span className={cn("h-1.5 w-1.5 rounded-full", auto ? "bg-green-400" : "bg-foreground/30")} />
+        <span className={cn("h-1.5 w-1.5 rounded-full", auto ? "bg-[var(--tone-ok-dot)]" : "bg-foreground/30")} />
         Live
       </button>
     </div>

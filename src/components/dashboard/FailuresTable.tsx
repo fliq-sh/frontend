@@ -195,7 +195,7 @@ function BulkReplayDialog({
           </DialogDescription>
         </DialogHeader>
         {error && (
-          <div className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</div>
+          <div className="rounded-md border border-[var(--tone-err-dot)] bg-card px-3 py-2 text-sm text-[var(--tone-err-text)]">{error}</div>
         )}
         <DialogFooter className="gap-2 sm:gap-2">
           <Button variant="outline" className="border-foreground/10" onClick={() => onOpenChange(false)} disabled={working}>
@@ -214,7 +214,7 @@ function BulkReplayDialog({
 
 function ReplayedBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-green-500/30 bg-green-500/10 px-2 py-0.5 text-[11px] font-medium text-green-300">
+    <span className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-[var(--tone-ok-text)]">
       <CheckCircle2 className="h-3 w-3" />
       Replayed
     </span>
@@ -347,7 +347,7 @@ export default function FailuresTable() {
       />
 
       {loading && failures === null ? (
-        <Skeleton className="h-64 w-full rounded-xl" />
+        <Skeleton className="h-64 w-full rounded-md" />
       ) : isEmpty ? (
         <SectionCard noPadding>
           <Empty
@@ -358,12 +358,12 @@ export default function FailuresTable() {
         </SectionCard>
       ) : (
         <>
-          <p className="text-xs text-foreground/58">
+          <p className="text-xs text-muted-foreground">
             {failures!.length} failure{failures!.length === 1 ? "" : "s"} · {replayable.length} replayable
           </p>
 
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-xl border border-foreground/10 md:block">
+          <div className="hidden overflow-hidden rounded-md border border-foreground/10 md:block">
             <Table>
               <TableHeader>
                 <TableRow className="border-foreground/10 hover:bg-transparent">
@@ -400,9 +400,9 @@ export default function FailuresTable() {
                     <TableCell className="max-w-[280px]">
                       <div className="flex items-center gap-2">
                         {f.kind === "job" ? (
-                          <Zap className="h-3.5 w-3.5 shrink-0 text-foreground/45" />
+                          <Zap className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         ) : (
-                          <Layers className="h-3.5 w-3.5 shrink-0 text-foreground/45" />
+                          <Layers className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         )}
                         {f.method && <MethodChip method={f.method} />}
                         <span className="truncate text-sm text-foreground/85" title={f.context}>{f.context}</span>
@@ -416,7 +416,7 @@ export default function FailuresTable() {
                       )}
                     </TableCell>
                     <TableCell className="max-w-[260px]">
-                      <span className="block truncate text-xs text-red-400/80" title={f.lastError ?? undefined}>
+                      <span className="block truncate text-xs text-[var(--tone-err-text)]" title={f.lastError ?? undefined}>
                         {f.lastError ?? "—"}
                       </span>
                     </TableCell>
@@ -444,7 +444,7 @@ export default function FailuresTable() {
                         )}
                         <Link
                           href={f.href}
-                          className="inline-flex items-center text-foreground/45 transition-colors hover:text-foreground"
+                          className="inline-flex items-center text-muted-foreground transition-colors hover:text-foreground"
                           title={f.kind === "job" ? "View in Jobs" : "View in Buffers"}
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -460,7 +460,7 @@ export default function FailuresTable() {
           {/* Mobile cards */}
           <div className="flex flex-col gap-2 md:hidden">
             {failures!.map((f) => (
-              <div key={`${f.kind}-${f.id}`} className="rounded-xl border border-foreground/10 bg-foreground/[0.02] p-3">
+              <div key={`${f.kind}-${f.id}`} className="rounded-md border border-foreground/10 bg-foreground/[0.02] p-3">
                 <div className="flex items-start gap-2">
                   <input
                     type="checkbox"
@@ -478,11 +478,11 @@ export default function FailuresTable() {
                         <StatusPill tone="danger" label="no response" />
                       )}
                       {f.method && <MethodChip method={f.method} />}
-                      <span className="text-[11px] uppercase tracking-wider text-foreground/45">{f.kind}</span>
+                      <span className="text-[11px] text-muted-foreground">{f.kind}</span>
                     </div>
                     <p className="truncate font-mono text-xs text-foreground/80" title={f.context}>{f.context}</p>
-                    {f.lastError && <p className="mt-1 line-clamp-2 text-[11px] text-red-400/80">{f.lastError}</p>}
-                    <p className="mt-1 text-[11px] text-foreground/58">
+                    {f.lastError && <p className="mt-1 line-clamp-2 text-[11px] text-[var(--tone-err-text)]">{f.lastError}</p>}
+                    <p className="mt-1 text-[11px] text-muted-foreground">
                       {f.attempts}/{f.maxAttempts} attempts · failed <RelativeTime date={f.failedAt} />
                     </p>
                     <div className="mt-2 flex items-center gap-3">
