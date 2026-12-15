@@ -25,6 +25,7 @@ import {
   Schedule,
   Buffer,
   JobStats,
+  UsageBucket,
   UsageSummary,
 } from "@/lib/api";
 import { useBalance } from "./BalanceContext";
@@ -137,10 +138,11 @@ function OverviewBody({
 }) {
   const { jobs, schedules, buffers, jobStats, usage } = data;
 
-  // Daily execution volume (job + buffer) straight from the server, oldest → newest.
-  const buckets = usage?.buckets ?? [];
+  // Daily execution volume (job + buffer), oldest → newest, one bucket per UTC
+  // day. The server only returns days that had executions; its window
+  // (now − N days) touches N + 1 UTC dates.
+  const buckets = usage ? fillDays(usage.buckets, usage.since_days ?? STATS_DAYS) : [];
   const daily = buckets.map((b) => b.job_executions + b.buffer_executions);
-  // The last bucket is today (UTC). Server windows always end "today".
   const execToday = daily.length ? daily[daily.length - 1] : 0;
   const execWindow = (usage?.total_job_executions ?? 0) + (usage?.total_buffer_executions ?? 0);
 
@@ -173,7 +175,7 @@ function OverviewBody({
   return (
     <div className="flex flex-col gap-8 sm:gap-10">
       {/* Metric row */}
-      <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-4">
         <MetricCard
           icon={Coins}
           label="Credit balance"
@@ -231,15 +233,15 @@ function OverviewBody({
           {failedInWindow > 0 && (
             <Link
               href="/app/failures"
-              className="group flex items-center gap-3 rounded-xl border border-red-500/30 bg-red-500/[0.06] px-5 py-3.5 transition-colors hover:bg-red-500/[0.1]"
+              className="group flex items-center gap-3 rounded-md border border-border bg-card px-5 py-3.5 transition-colors hover:border-foreground/40"
             >
-              <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--tone-err-dot)]" />
               <span className="min-w-0 flex-1 text-sm text-foreground/85">
                 <span className="font-medium text-foreground">{formatNumber(failedInWindow)}</span> permanent
                 {" "}failure{failedInWindow === 1 ? "" : "s"} in the last {jobStats?.since_days ?? STATS_DAYS} days.
                 {" "}Review and replay them.
               </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-red-400/70 transition-colors group-hover:text-red-400" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-foreground/50 transition-colors group-hover:text-foreground" />
             </Link>
           )}
 
@@ -353,19 +355,32 @@ function ResourceRow({
 function OverviewSkeleton() {
   return (
     <div className="flex flex-col gap-8 sm:gap-10">
-      <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-24 w-full rounded-xl" />
+          <Skeleton key={i} className="h-24 w-full rounded-none" />
         ))}
       </div>
       <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-3">
-        <Skeleton className="h-48 w-full rounded-xl lg:col-span-2" />
-        <Skeleton className="h-48 w-full rounded-xl" />
+        <Skeleton className="h-48 w-full rounded-md lg:col-span-2" />
+        <Skeleton className="h-48 w-full rounded-md" />
       </div>
       <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
-        <Skeleton className="h-56 w-full rounded-xl" />
-        <Skeleton className="h-56 w-full rounded-xl" />
+        <Skeleton className="h-56 w-full rounded-md" />
+        <Skeleton className="h-56 w-full rounded-md" />
       </div>
     </div>
   );
+}
+
+function fillDays(sparse: UsageBucket[], days: number): UsageBucket[] {
+  const byDate = new Map(sparse.map((b) => [b.date, b]));
+  const today = new Date();
+  const out: UsageBucket[] = [];
+  for (let i = days; i >= 0; i--) {
+    const date = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - i))
+      .toISOString()
+      .slice(0, 10);
+    out.push(byDate.get(date) ?? { date, job_executions: 0, buffer_executions: 0 });
+  }
+  return out;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -284,7 +284,7 @@ function JobActions({ job, onChanged }: { job: Job; onChanged: () => void }) {
         onChanged();
       }}
       trigger={
-        <Button size="sm" variant="ghost" className="text-red-400 hover:text-red-300">
+        <Button size="sm" variant="ghost" className="text-[var(--tone-err-text)] hover:text-[var(--tone-err-text)]">
           Cancel
         </Button>
       }
@@ -390,7 +390,7 @@ export default function JobsTable() {
           </p>
 
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-xl border border-foreground/10 md:block">
+          <div className="hidden overflow-hidden rounded-md border border-foreground/10 md:block">
             <Table>
               <TableHeader>
                 <TableRow className="border-foreground/10 hover:bg-transparent">
@@ -422,9 +422,9 @@ export default function JobsTable() {
                   filtered.map((job) => {
                     const isOpen = expanded.has(job.id);
                     return (
-                      <>
+                      <Fragment key={job.id}>
                         <TableRow
-                          key={job.id}
+                          key={`${job.id}-row`}
                           className="cursor-pointer border-foreground/10 hover:bg-foreground/[0.03]"
                           onClick={() => toggle(job.id)}
                         >
@@ -447,7 +447,7 @@ export default function JobsTable() {
                             <RelativeTime date={job.created_at} />
                           </TableCell>
                           <TableCell className="text-sm tabular-nums text-foreground/70">
-                            {job.attempts}/{job.max_retries + 1}
+                            {formatAttempts(job)}
                           </TableCell>
                           <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
                             <JobActions job={job} onChanged={list.reload} />
@@ -460,7 +460,7 @@ export default function JobsTable() {
                             </TableCell>
                           </TableRow>
                         )}
-                      </>
+                      </Fragment>
                     );
                   })
                 )}
@@ -471,7 +471,7 @@ export default function JobsTable() {
           {/* Mobile cards */}
           <div className="flex flex-col gap-2 md:hidden">
             {list.loading ? (
-              Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24 w-full rounded-xl" />)
+              Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24 w-full rounded-md" />)
             ) : filtered.length === 0 ? (
               <SectionCard noPadding>
                 <Empty icon={Zap} title="No jobs match" description="Try a different status or clear the search." />
@@ -480,7 +480,7 @@ export default function JobsTable() {
               filtered.map((job) => {
                 const isOpen = expanded.has(job.id);
                 return (
-                  <div key={job.id} className="overflow-hidden rounded-xl border border-foreground/10 bg-foreground/[0.02]">
+                  <div key={job.id} className="overflow-hidden rounded-md border border-foreground/10 bg-foreground/[0.02]">
                     <button className="flex w-full items-start gap-3 p-3 text-left" onClick={() => toggle(job.id)}>
                       <div className="min-w-0 flex-1">
                         <div className="mb-1.5 flex items-center gap-2">
@@ -489,7 +489,8 @@ export default function JobsTable() {
                         </div>
                         <p className="truncate font-mono text-xs text-foreground/80">{job.url}</p>
                         <p className="mt-1 text-[11px] text-foreground/58">
-                          Runs <RelativeTime date={job.scheduled_at} /> · {job.attempts}/{job.max_retries + 1} attempts
+                          Runs <RelativeTime date={job.scheduled_at} />
+                          {job.attempts != null && job.max_retries != null && <> · {formatAttempts(job)} attempts</>}
                         </p>
                       </div>
                       {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-foreground/50" /> : <ChevronRight className="h-4 w-4 shrink-0 text-foreground/50" />}
@@ -520,4 +521,10 @@ export default function JobsTable() {
       )}
     </div>
   );
+}
+
+// The list endpoint omits attempt counts; show a dash rather than "NaN".
+function formatAttempts(job: { attempts?: number; max_retries?: number }): string {
+  if (typeof job.attempts !== "number" || typeof job.max_retries !== "number") return "—";
+  return `${job.attempts}/${job.max_retries + 1}`;
 }
