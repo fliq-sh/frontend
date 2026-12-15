@@ -156,7 +156,7 @@ export default function AttemptDetailPage() {
 
       {/* Request */}
       <section className="rounded-lg border border-foreground/10 bg-foreground/[0.02] p-5 flex flex-col gap-3">
-        <p className="text-[11px] font-medium text-foreground/50">Request</p>
+        <p className="text-[11px] font-medium text-muted-foreground">Request</p>
         <div className="flex items-center gap-2">
           <span className="text-[10px] font-mono font-bold text-foreground/85 bg-foreground/10 border border-foreground/20 rounded px-1.5 py-0.5">
             {job.method}
@@ -183,14 +183,14 @@ export default function AttemptDetailPage() {
 
       {/* Response */}
       <section className="rounded-lg border border-foreground/10 bg-foreground/[0.02] p-5 flex flex-col gap-3">
-        <p className="text-[11px] font-medium text-foreground/50">Response</p>
+        <p className="text-[11px] font-medium text-muted-foreground">Response</p>
         <div className="flex items-center gap-3">
           {attempt.status_code ? (
             <span className={`inline-flex items-center rounded border px-2 py-0.5 text-sm font-medium font-mono ${statusColorClass}`}>
               {attempt.status_code}
             </span>
           ) : (
-            <span className="text-sm text-foreground/50">No response</span>
+            <span className="text-sm text-muted-foreground">No response</span>
           )}
           <span className="text-sm text-foreground/68">{duration}</span>
         </div>
@@ -203,16 +203,16 @@ export default function AttemptDetailPage() {
 
       {/* Timing */}
       <section className="rounded-lg border border-foreground/10 bg-foreground/[0.02] p-5 flex flex-col gap-3">
-        <p className="text-[11px] font-medium text-foreground/50">Timing</p>
+        <p className="text-[11px] font-medium text-muted-foreground">Timing</p>
         <div className="grid grid-cols-2 gap-x-6 gap-y-3">
           <div>
-            <p className="text-[10px] text-foreground/50 mb-1">Started</p>
+            <p className="text-[10px] text-muted-foreground mb-1">Started</p>
             <p className="text-sm font-mono text-foreground/75">
               {format(new Date(attempt.started_at), "MMM d, yyyy HH:mm:ss")}
             </p>
           </div>
           <div>
-            <p className="text-[10px] text-foreground/50 mb-1">Completed</p>
+            <p className="text-[10px] text-muted-foreground mb-1">Completed</p>
             <p className="text-sm font-mono text-foreground/75">
               {attempt.completed_at
                 ? format(new Date(attempt.completed_at), "MMM d, yyyy HH:mm:ss")
@@ -224,24 +224,24 @@ export default function AttemptDetailPage() {
 
       {/* Metadata */}
       <section className="rounded-lg border border-foreground/10 bg-foreground/[0.02] p-5 flex flex-col gap-3">
-        <p className="text-[11px] font-medium text-foreground/50">Metadata</p>
+        <p className="text-[11px] font-medium text-muted-foreground">Metadata</p>
         <div className="grid grid-cols-2 gap-x-6 gap-y-3">
           <div>
-            <p className="text-[10px] text-foreground/50 mb-1">Attempt #</p>
+            <p className="text-[10px] text-muted-foreground mb-1">Attempt #</p>
             <p className="text-sm font-mono text-foreground/75">{attempt.attempt_num}</p>
           </div>
           <div>
-            <p className="text-[10px] text-foreground/50 mb-1">Worker ID</p>
+            <p className="text-[10px] text-muted-foreground mb-1">Worker ID</p>
             <p className="text-sm font-mono text-foreground/75 truncate" title={attempt.worker_id}>
               {attempt.worker_id}
             </p>
           </div>
           <div>
-            <p className="text-[10px] text-foreground/50 mb-1">Attempt ID</p>
+            <p className="text-[10px] text-muted-foreground mb-1">Attempt ID</p>
             <p className="text-sm font-mono text-foreground/60 break-all">{attempt.id}</p>
           </div>
           <div>
-            <p className="text-[10px] text-foreground/50 mb-1">Job ID</p>
+            <p className="text-[10px] text-muted-foreground mb-1">Job ID</p>
             <p className="text-sm font-mono text-foreground/60 break-all">{job.id}</p>
           </div>
         </div>

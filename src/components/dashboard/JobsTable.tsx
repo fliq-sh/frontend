@@ -384,7 +384,7 @@ export default function JobsTable() {
             <SearchInput value={search} onChange={setSearch} placeholder="Filter by URL or ID…" className="sm:w-64" />
           </div>
 
-          <p className="text-xs text-foreground/58">
+          <p className="text-xs text-muted-foreground">
             {list.loading ? "Loading…" : `${filtered.length} job${filtered.length === 1 ? "" : "s"} on this page`}
             {search && " (filtered)"}
           </p>
@@ -428,7 +428,7 @@ export default function JobsTable() {
                           className="cursor-pointer border-foreground/10 hover:bg-foreground/[0.03]"
                           onClick={() => toggle(job.id)}
                         >
-                          <TableCell className="pl-3 pr-0 text-foreground/50">
+                          <TableCell className="pl-3 pr-0 text-muted-foreground">
                             {isOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                           </TableCell>
                           <TableCell>
@@ -488,12 +488,12 @@ export default function JobsTable() {
                           <MethodChip method={job.method} />
                         </div>
                         <p className="truncate font-mono text-xs text-foreground/80">{job.url}</p>
-                        <p className="mt-1 text-[11px] text-foreground/58">
+                        <p className="mt-1 text-[11px] text-muted-foreground">
                           Runs <RelativeTime date={job.scheduled_at} />
                           {job.attempts != null && job.max_retries != null && <> · {formatAttempts(job)} attempts</>}
                         </p>
                       </div>
-                      {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-foreground/50" /> : <ChevronRight className="h-4 w-4 shrink-0 text-foreground/50" />}
+                      {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />}
                     </button>
                     {isOpen && (
                       <div className="border-t border-foreground/10">

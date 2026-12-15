@@ -177,14 +177,14 @@ function APITokensCard() {
                 load();
               }}
             />
-            <button className="text-left text-xs text-foreground/50 hover:text-foreground/68" onClick={() => setShowForm(false)}>
+            <button className="text-left text-xs text-muted-foreground hover:text-foreground/68" onClick={() => setShowForm(false)}>
               Cancel
             </button>
           </div>
         )}
 
         {loading ? (
-          <p className="py-2 text-sm text-foreground/50">Loading…</p>
+          <p className="py-2 text-sm text-muted-foreground">Loading…</p>
         ) : tokens.length === 0 ? (
           <Empty icon={KeyRound} title="No tokens yet" description="Create one to call the Fliq API from your code." />
         ) : (
@@ -243,7 +243,7 @@ function SigningSecretCard() {
       description="Verify that requests to your endpoints are genuinely from Fliq."
     >
       {loading ? (
-        <p className="py-2 text-sm text-foreground/50">Loading…</p>
+        <p className="py-2 text-sm text-muted-foreground">Loading…</p>
       ) : secret ? (
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-2">
@@ -256,7 +256,7 @@ function SigningSecretCard() {
             {revealed && <CopyButton value={secret.secret} variant="outline" className="shrink-0 border-foreground/10" />}
           </div>
           <div className="flex items-center justify-between">
-            <p className="text-xs text-foreground/58">
+            <p className="text-xs text-muted-foreground">
               Created <RelativeTime date={secret.created_at} />
             </p>
             <Button size="sm" variant="ghost" className="text-[var(--tone-err-text)] hover:text-[var(--tone-err-text)]" disabled={rotating} onClick={handleRotate}>
@@ -354,7 +354,7 @@ function AlertRow({ channel, onChanged }: { channel: AlertChannel; onChanged: ()
           <span className="rounded border border-foreground/15 px-1.5 py-0.5 text-[10px] tracking-wide text-foreground/60">
             {channel.type}
           </span>
-          {!channel.enabled && <span className="text-[11px] text-foreground/50">disabled</span>}
+          {!channel.enabled && <span className="text-[11px] text-muted-foreground">disabled</span>}
         </p>
         <p className="mt-0.5 truncate font-mono text-xs text-foreground/60">{channel.target}</p>
       </div>
@@ -419,14 +419,14 @@ function AlertChannelsCard() {
                 load();
               }}
             />
-            <button className="text-left text-xs text-foreground/50 hover:text-foreground/68" onClick={() => setShowForm(false)}>
+            <button className="text-left text-xs text-muted-foreground hover:text-foreground/68" onClick={() => setShowForm(false)}>
               Cancel
             </button>
           </div>
         )}
 
         {loading ? (
-          <p className="py-2 text-sm text-foreground/50">Loading…</p>
+          <p className="py-2 text-sm text-muted-foreground">Loading…</p>
         ) : channels.length === 0 ? (
           <Empty icon={Bell} title="No alert channels yet" description="Add a Slack or webhook channel to hear about permanent failures." />
         ) : (

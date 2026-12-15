@@ -52,7 +52,7 @@ function BalanceHero({ balance }: { balance: BillingBalance }) {
           <span className="inline-flex items-center rounded-md border border-foreground/15 bg-foreground/5 px-2.5 py-1 text-xs font-medium text-foreground/85">
             {balance.plan === "paid" ? "Paid plan" : "Free plan"}
           </span>
-          <p className="text-xs text-foreground/58">{formatCompact(balance.daily_limit)} credits / day</p>
+          <p className="text-xs text-muted-foreground">{formatCompact(balance.daily_limit)} credits / day</p>
         </div>
       </div>
     </div>
@@ -76,7 +76,7 @@ function TransactionRow({ tx }: { tx: CreditTransaction }) {
         {tx.amount >= 0 ? "+" : ""}
         {formatNumber(tx.amount)}
       </span>
-      <RelativeTime date={tx.created_at} className="hidden shrink-0 text-xs text-foreground/58 sm:block sm:w-28 sm:text-right" />
+      <RelativeTime date={tx.created_at} className="hidden shrink-0 text-xs text-muted-foreground sm:block sm:w-28 sm:text-right" />
     </div>
   );
 }

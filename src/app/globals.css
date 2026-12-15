@@ -2,7 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* The dashboard (.theme-warm) is light even though <html> keeps .dark for the marketing pages. */
+@custom-variant dark (&:is(.dark *):not(.theme-warm, .theme-warm *));
 
 @theme inline {
   --color-background: var(--background);

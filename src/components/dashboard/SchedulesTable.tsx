@@ -77,7 +77,7 @@ function CronPreview({ expr }: { expr: string }) {
   return (
     <div className="flex flex-col gap-1.5 rounded-md border border-foreground/10 bg-foreground/[0.03] px-3 py-2">
       <p className="text-xs text-foreground/80">{result.description}</p>
-      <p className="text-[11px] text-foreground/58">
+      <p className="text-[11px] text-muted-foreground">
         Next: {result.nextRuns.map((d) => formatUtc(d)).join(" · ")} UTC
       </p>
     </div>
@@ -274,18 +274,18 @@ function ScheduleRuns({ scheduleId }: { scheduleId: string }) {
 
   return (
     <div className="bg-foreground/[0.015] px-4 py-3 sm:px-5">
-      <p className="mb-2 text-[11px] font-medium text-foreground/50">Recent runs</p>
+      <p className="mb-2 text-[11px] font-medium text-muted-foreground">Recent runs</p>
       {jobs === null ? (
         <Skeleton className="h-5 w-40" />
       ) : jobs.length === 0 ? (
-        <p className="text-xs text-foreground/58">No runs yet.</p>
+        <p className="text-xs text-muted-foreground">No runs yet.</p>
       ) : (
         <ul className="flex flex-col gap-1">
           {jobs.map((j) => (
             <li key={j.id} className="flex items-center gap-3 text-xs">
               <StatusPill tone={jobStatusTone(j.status)} label={j.status} />
               <RelativeTime date={j.scheduled_at} className="text-foreground/60" />
-              <Link href={`/app/jobs`} className="ml-auto text-foreground/58 hover:text-foreground">view</Link>
+              <Link href={`/app/jobs`} className="ml-auto text-muted-foreground hover:text-foreground">view</Link>
             </li>
           ))}
         </ul>
@@ -441,13 +441,13 @@ export default function SchedulesTable() {
                     return (
                       <>
                         <TableRow key={s.id} className="cursor-pointer border-foreground/10 hover:bg-foreground/[0.03]" onClick={() => toggle(s.id)}>
-                          <TableCell className="pl-3 pr-0 text-foreground/50">
+                          <TableCell className="pl-3 pr-0 text-muted-foreground">
                             {isOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                           </TableCell>
                           <TableCell className="font-medium text-foreground/85">{s.name}</TableCell>
                           <TableCell className="max-w-[200px]">
                             <p className="font-mono text-xs text-foreground/80">{s.cron_expr}</p>
-                            {human && <p className="truncate text-[11px] text-foreground/58">{human}</p>}
+                            {human && <p className="truncate text-[11px] text-muted-foreground">{human}</p>}
                           </TableCell>
                           <TableCell className="max-w-[220px]">
                             <div className="flex items-center gap-2">
@@ -459,7 +459,7 @@ export default function SchedulesTable() {
                             <StatusPill tone={s.paused ? "warning" : "success"} label={s.paused ? "Paused" : "Active"} pulse={!s.paused} />
                           </TableCell>
                           <TableCell className="text-sm text-foreground/70">
-                            {s.paused ? <span className="text-foreground/50">—</span> : <RelativeTime date={s.next_run_at} />}
+                            {s.paused ? <span className="text-muted-foreground">—</span> : <RelativeTime date={s.next_run_at} />}
                           </TableCell>
                           <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
                             <ScheduleActions s={s} onChanged={list.reload} />
@@ -499,7 +499,7 @@ export default function SchedulesTable() {
                           <StatusPill tone={s.paused ? "warning" : "success"} label={s.paused ? "Paused" : "Active"} />
                         </div>
                         <p className="font-mono text-xs text-foreground/75">{s.cron_expr}</p>
-                        {human && <p className="text-[11px] text-foreground/58">{human}</p>}
+                        {human && <p className="text-[11px] text-muted-foreground">{human}</p>}
                         <p className="mt-1 truncate text-[11px] text-foreground/60">
                           {s.method} {s.url}
                         </p>
@@ -507,7 +507,7 @@ export default function SchedulesTable() {
                           <p className="mt-1 text-[11px] text-foreground/60">Next <RelativeTime date={s.next_run_at} /></p>
                         )}
                       </div>
-                      {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-foreground/50" /> : <ChevronRight className="h-4 w-4 shrink-0 text-foreground/50" />}
+                      {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />}
                     </button>
                     {isOpen && (
                       <div className="border-t border-foreground/10">

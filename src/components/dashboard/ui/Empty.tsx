@@ -36,7 +36,7 @@ export function Empty({
 export function KeyVal({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3 text-xs">
-      <span className="text-foreground/58">{label}</span>
+      <span className="text-muted-foreground">{label}</span>
       <span className="min-w-0 truncate text-right text-foreground/80">{children}</span>
     </div>
   );

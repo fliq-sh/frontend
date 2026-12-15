@@ -34,7 +34,7 @@ export function ApiCodeBlock({ snippets }: { snippets: ApiSnippets }) {
               className={`px-3 py-2 text-xs font-medium transition-colors ${
                 active === lang
                   ? "text-white border-b-2 border-[var(--chart-1)]"
-                  : "text-white/40 hover:text-white/60"
+                  : "text-white/65 hover:text-white/60"
               }`}
             >
               {lang}
@@ -43,7 +43,7 @@ export function ApiCodeBlock({ snippets }: { snippets: ApiSnippets }) {
         </div>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-3 py-2 text-xs text-white/40 hover:text-white/70 transition-colors"
+          className="flex items-center gap-1.5 px-3 py-2 text-xs text-white/65 hover:text-white/70 transition-colors"
         >
           {copied ? (
             <>

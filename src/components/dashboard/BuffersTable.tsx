@@ -302,13 +302,13 @@ function BufferItems({ bufferId, reloadKey }: { bufferId: string; reloadKey: num
           <StatusPill key={key} tone={jobStatusTone(key)} label={`${counts[key] ?? 0} ${label.toLowerCase()}`} />
         ))}
         {stats && stats.completed + stats.failed > 0 && (
-          <span className="text-xs text-foreground/58">{formatPercent(stats.success_rate)} success</span>
+          <span className="text-xs text-muted-foreground">{formatPercent(stats.success_rate)} success</span>
         )}
       </div>
       {items === null ? (
         <Skeleton className="h-5 w-48" />
       ) : items.length === 0 ? (
-        <p className="text-xs text-foreground/58">No items yet — push one to get started.</p>
+        <p className="text-xs text-muted-foreground">No items yet — push one to get started.</p>
       ) : (
         <ul className="flex flex-col gap-1">
           {items.map((it) => (
@@ -329,7 +329,7 @@ function BufferItems({ bufferId, reloadKey }: { bufferId: string; reloadKey: num
                     {replaying === it.id ? "Replaying…" : "Replay"}
                   </button>
                 )}
-                <RelativeTime date={it.created_at} className="text-foreground/58" />
+                <RelativeTime date={it.created_at} className="text-muted-foreground" />
               </div>
             </li>
           ))}
@@ -479,7 +479,7 @@ export default function BuffersTable() {
                     return (
                       <>
                         <TableRow key={b.id} className="cursor-pointer border-foreground/10 hover:bg-foreground/[0.03]" onClick={() => toggle(b.id)}>
-                          <TableCell className="pl-3 pr-0 text-foreground/50">
+                          <TableCell className="pl-3 pr-0 text-muted-foreground">
                             {isOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                           </TableCell>
                           <TableCell className="font-medium text-foreground/85">{b.name}</TableCell>
@@ -491,7 +491,7 @@ export default function BuffersTable() {
                           </TableCell>
                           <TableCell className="whitespace-nowrap text-sm text-foreground/80">
                             <span className="inline-flex items-center gap-1">
-                              <Gauge className="h-3.5 w-3.5 text-foreground/50" />
+                              <Gauge className="h-3.5 w-3.5 text-muted-foreground" />
                               {b.rate_limit}/s
                             </span>
                           </TableCell>
@@ -536,7 +536,7 @@ export default function BuffersTable() {
                         <p className="truncate font-mono text-xs text-foreground/75">{b.method} {b.url}</p>
                         <p className="mt-1 text-[11px] text-foreground/60">{b.rate_limit} req/s</p>
                       </div>
-                      {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-foreground/50" /> : <ChevronRight className="h-4 w-4 shrink-0 text-foreground/50" />}
+                      {isOpen ? <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />}
                     </button>
                     {isOpen && (
                       <div className="border-t border-foreground/10">

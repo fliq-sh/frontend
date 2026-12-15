@@ -358,7 +358,7 @@ export default function FailuresTable() {
         </SectionCard>
       ) : (
         <>
-          <p className="text-xs text-foreground/58">
+          <p className="text-xs text-muted-foreground">
             {failures!.length} failure{failures!.length === 1 ? "" : "s"} · {replayable.length} replayable
           </p>
 
@@ -400,9 +400,9 @@ export default function FailuresTable() {
                     <TableCell className="max-w-[280px]">
                       <div className="flex items-center gap-2">
                         {f.kind === "job" ? (
-                          <Zap className="h-3.5 w-3.5 shrink-0 text-foreground/45" />
+                          <Zap className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         ) : (
-                          <Layers className="h-3.5 w-3.5 shrink-0 text-foreground/45" />
+                          <Layers className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         )}
                         {f.method && <MethodChip method={f.method} />}
                         <span className="truncate text-sm text-foreground/85" title={f.context}>{f.context}</span>
@@ -444,7 +444,7 @@ export default function FailuresTable() {
                         )}
                         <Link
                           href={f.href}
-                          className="inline-flex items-center text-foreground/45 transition-colors hover:text-foreground"
+                          className="inline-flex items-center text-muted-foreground transition-colors hover:text-foreground"
                           title={f.kind === "job" ? "View in Jobs" : "View in Buffers"}
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -478,11 +478,11 @@ export default function FailuresTable() {
                         <StatusPill tone="danger" label="no response" />
                       )}
                       {f.method && <MethodChip method={f.method} />}
-                      <span className="text-[11px] text-foreground/45">{f.kind}</span>
+                      <span className="text-[11px] text-muted-foreground">{f.kind}</span>
                     </div>
                     <p className="truncate font-mono text-xs text-foreground/80" title={f.context}>{f.context}</p>
                     {f.lastError && <p className="mt-1 line-clamp-2 text-[11px] text-[var(--tone-err-text)]">{f.lastError}</p>}
-                    <p className="mt-1 text-[11px] text-foreground/58">
+                    <p className="mt-1 text-[11px] text-muted-foreground">
                       {f.attempts}/{f.maxAttempts} attempts · failed <RelativeTime date={f.failedAt} />
                     </p>
                     <div className="mt-2 flex items-center gap-3">

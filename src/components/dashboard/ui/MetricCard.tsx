@@ -49,7 +49,7 @@ export function MetricCard({
       </div>
 
       <div className="mt-4 flex items-end justify-between gap-2">
-        <p className="font-display text-3xl font-bold leading-none tracking-tight tabular-nums">{value}</p>
+        <p className="min-w-0 font-display text-2xl font-bold leading-none tracking-tight tabular-nums [overflow-wrap:anywhere] sm:text-3xl">{value}</p>
       </div>
 
       {typeof progress === "number" && (
