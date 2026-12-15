@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { format, parseISO } from "date-fns";
 import {
   Zap,
   CalendarClock,
@@ -25,10 +24,10 @@ import {
   Schedule,
   Buffer,
   JobStats,
-  UsageBucket,
   UsageSummary,
 } from "@/lib/api";
 import { useBalance } from "./BalanceContext";
+import { dayLabel, fillDays } from "@/lib/dashboard-format";
 import { usePoll } from "@/hooks/use-poll";
 import {
   PageHeader,
@@ -138,9 +137,7 @@ function OverviewBody({
 }) {
   const { jobs, schedules, buffers, jobStats, usage } = data;
 
-  // Daily execution volume (job + buffer), oldest → newest, one bucket per UTC
-  // day. The server only returns days that had executions; its window
-  // (now − N days) touches N + 1 UTC dates.
+  // Daily execution volume (job + buffer), oldest → newest, one bucket per UTC day.
   const buckets = usage ? fillDays(usage.buckets, usage.since_days ?? STATS_DAYS) : [];
   const daily = buckets.map((b) => b.job_executions + b.buffer_executions);
   const execToday = daily.length ? daily[daily.length - 1] : 0;
@@ -260,7 +257,7 @@ function OverviewBody({
                   height={120}
                   bars={buckets.map((b) => ({
                     value: b.job_executions + b.buffer_executions,
-                    label: `${format(parseISO(b.date), "MMM d")} · ${b.job_executions + b.buffer_executions} exec`,
+                    label: `${dayLabel(b.date)} · ${b.job_executions + b.buffer_executions} exec`,
                   }))}
                 />
               )}
@@ -370,17 +367,4 @@ function OverviewSkeleton() {
       </div>
     </div>
   );
-}
-
-function fillDays(sparse: UsageBucket[], days: number): UsageBucket[] {
-  const byDate = new Map(sparse.map((b) => [b.date, b]));
-  const today = new Date();
-  const out: UsageBucket[] = [];
-  for (let i = days; i >= 0; i--) {
-    const date = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - i))
-      .toISOString()
-      .slice(0, 10);
-    out.push(byDate.get(date) ?? { date, job_executions: 0, buffer_executions: 0 });
-  }
-  return out;
 }

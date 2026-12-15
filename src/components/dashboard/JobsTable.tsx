@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { formatAttempts } from "@/lib/dashboard-format";
 import {
   ChevronDown,
   ChevronRight,
@@ -521,10 +522,4 @@ export default function JobsTable() {
       )}
     </div>
   );
-}
-
-// The list endpoint omits attempt counts; show a dash rather than "NaN".
-function formatAttempts(job: { attempts?: number; max_retries?: number }): string {
-  if (typeof job.attempts !== "number" || typeof job.max_retries !== "number") return "—";
-  return `${job.attempts}/${job.max_retries + 1}`;
 }

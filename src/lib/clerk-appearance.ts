@@ -19,6 +19,10 @@ export const clerkLight = {
     card: { boxShadow: "none" },
     // The global dark baseTheme inverts monochrome provider logos.
     socialButtonsProviderIcon: { filter: "none" },
+    providerIcon__apple: { filter: "none" },
+    providerIcon__github: { filter: "none" },
+    providerIcon__okx_wallet: { filter: "none" },
+    providerIcon__vercel: { filter: "none" },
     formButtonPrimary: { backgroundImage: "none", boxShadow: "none" },
   },
 };
